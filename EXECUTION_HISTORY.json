@@ -1,0 +1,46 @@
+{
+  "scope": "Private execution repository commits retained locally; public snapshot contains authored code/results/interface and links to external source paper. Local IDs are provenance, not public commit IDs.",
+  "history": [
+    {
+      "local_commit": "b775c669f11d53718fe2253d249796bbb9b78519",
+      "committed": "2026-12-13T12:19:32+05:30",
+      "subject": "Record complete source reading and bounded study direction"
+    },
+    {
+      "local_commit": "d2ec2a812b11b326f18bec15940a59504495aa13",
+      "committed": "2026-12-13T12:20:11+05:30",
+      "subject": "Freeze finite environment coverage census and exact control definitions"
+    },
+    {
+      "local_commit": "8721f90ba4e2a25d01c6d2ca59d5c79882de5306",
+      "committed": "2026-12-13T12:20:24+05:30",
+      "subject": "Clarify high precision budget boundary checks before scoring"
+    },
+    {
+      "local_commit": "209fb5dae022e182fb23c0c573e117ff699f3681",
+      "committed": "2026-12-13T12:21:13+05:30",
+      "subject": "Freeze independent recurrence checker and exact multinomial runner before scoring"
+    },
+    {
+      "local_commit": "d840e7c1a0e536c81ecfb0eb923a832e09359645",
+      "committed": "2026-12-13T12:21:29+05:30",
+      "subject": "Preserve failed first serialization and allow full exact rational output"
+    },
+    {
+      "local_commit": "4191f705f9f7ea7addefa35e6d1a35b646a1e0f6",
+      "committed": "2026-12-13T12:22:14+05:30",
+      "subject": "Save independently checked finite coverage census and fresh reproduction"
+    },
+    {
+      "local_commit": "5cffdaaccd08024c14caaa3e2a970437d2bd6bdf",
+      "committed": "2026-12-13T12:22:53+05:30",
+      "subject": "Record separate high precision lower-bound verification"
+    },
+    {
+      "local_commit": "b782b69a59de7b7ad7a886b1e6e41fdce579a7c9",
+      "committed": "2026-12-13T14:17:45+05:30",
+      "subject": "Build source-bound histogram atlas and reviewed budget planning application"
+    }
+  ],
+  "excluded_public_source_text": "sources/paper.txt"
+}

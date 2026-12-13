@@ -1,0 +1,51 @@
+{
+  "paper": "Quantifying Uncertainty in the Presence of Distribution Shifts",
+  "url": "https://www.cs.columbia.edu/~blei/papers/SlavutskyBlei2025.pdf",
+  "pages": 28,
+  "physical_text_lines": 1430,
+  "read_intervals": [
+    [
+      1,
+      240
+    ],
+    [
+      241,
+      480
+    ],
+    [
+      481,
+      750
+    ],
+    [
+      751,
+      1040
+    ],
+    [
+      1041,
+      1320
+    ],
+    [
+      1321,
+      1430
+    ]
+  ],
+  "coverage": "all prose, equations, algorithm text, tables, references and checklist text; not every figure pixel",
+  "visual_pages": [
+    16
+  ],
+  "author_code_revision": "991fe1444fe6b4fb8f240ac1c9329efef6cd6ca2",
+  "author_code_read": [
+    "README.md",
+    "requirements.txt",
+    "uncertainty.py:1-282",
+    "utils.py:1-388",
+    "Logistic.ipynb:all36cellssourceonly"
+  ],
+  "author_notebooks_not_read": [
+    "CIFAR-C.ipynb",
+    "Celeb-A.ipynb",
+    "Hetroscedastic Linear.ipynb",
+    "UCI.ipynb"
+  ],
+  "execution": "No author code or model executed"
+}

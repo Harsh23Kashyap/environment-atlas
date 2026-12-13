@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#e9edf0" />
+    <meta
+      name="description"
+      content="How far can a finite bootstrap budget reach? Inspect exact histogram coverage in a source-bound study of synthetic environments."
+    />
+    <title>Environment Atlas — a budget for distribution shift</title>
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script defer src="app.js?v=3"></script>
+  </head>
+  <body>
+    <a class="skip" href="#planner">Skip to planner</a>
+    <header>
+      <a class="brand" href="#"
+        >Environment Atlas
+        <svg viewBox="0 0 30 28" aria-hidden="true">
+          <path
+            d="M15 3 28 25H2Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <circle cx="15" cy="17" r="3" fill="currentColor" /></svg
+      ></a>
+      <nav aria-label="Main">
+        <a href="#planner">Planner</a><a href="#study">The study</a
+        ><a href="https://github.com/Harsh23Kashyap/environment-atlas"
+          >Repository</a
+        >
+      </nav>
+      <button id="theme" aria-label="Switch to dark theme">Dark</button>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">
+            A study of Slavutsky &amp; Blei’s synthetic environments
+          </p>
+          <h1>How much shift can<br />your budget cover?</h1>
+          <p class="lede">
+            Thirty bootstrap environments reached 95% coverage in
+            <strong>7 of 42</strong> primary settings. Some shifts need far
+            more; others cannot be reached at the chosen tolerance.
+          </p>
+          <a class="jump" href="#planner"
+            >Inspect an environment budget <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <div class="intro-note">
+          <span class="folio">01 / The question</span>
+          <p>
+            Existence is a starting point.<br />A finite budget needs a number.
+          </p>
+          <p class="small">
+            This is a three-bin probability study. A nearby histogram does not
+            certify a good posterior or a calibrated prediction.
+          </p>
+        </div>
+      </section>
+      <section id="planner" aria-labelledby="planner-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The planning desk</p>
+            <h2 id="planner-title">Find the reachable neighbourhood.</h2>
+          </div>
+          <button id="font" aria-pressed="false">Larger text</button>
+        </div>
+        <div id="loading" role="status">Loading the saved census…</div>
+        <div id="app" hidden>
+          <div class="settings">
+            <label>Training distribution<select id="source"></select></label
+            ><label>Target distribution<select id="target"></select></label>
+            <fieldset>
+              <legend>Samples per environment</legend>
+              <label><input type="radio" name="size" value="10" />10</label
+              ><label
+                ><input type="radio" name="size" value="20" checked />20</label
+              ><label><input type="radio" name="size" value="50" />50</label>
+            </fieldset>
+            <fieldset>
+              <legend>Inclusive L1 tolerance</legend>
+              <label><input type="radio" name="tolerance" value="0" />0.1</label
+              ><label
+                ><input
+                  type="radio"
+                  name="tolerance"
+                  value="1"
+                  checked
+                />0.2</label
+              ><label
+                ><input type="radio" name="tolerance" value="2" />0.4</label
+              >
+            </fieldset>
+          </div>
+          <p id="case-label" class="small"></p>
+          <div id="error" role="alert" hidden>
+            <p id="error-text"></p>
+            <button id="retry">Retry saved data</button>
+          </div>
+          <div id="result">
+            <div class="desk">
+              <div class="atlas">
+                <figure>
+                  <svg
+                    id="triangle"
+                    viewBox="0 0 640 530"
+                    role="img"
+                    aria-labelledby="tri-title tri-desc"
+                  >
+                    <title id="tri-title">
+                      Three-bin bootstrap histogram atlas
+                    </title>
+                    <desc id="tri-desc">
+                      Each point is a possible histogram. Filled plum points
+                      meet the chosen L1 tolerance; outlined points do not.
+                      Source and target markers are labelled. Use the histogram
+                      selector for keyboard inspection.
+                    </desc>
+                  </svg>
+                  <figcaption id="tri-caption"></figcaption>
+                </figure>
+                <div class="legend">
+                  <span><i class="dot"></i>Within tolerance</span
+                  ><span><i class="dot outside"></i>Outside</span
+                  ><span>◇ Target</span><span>＋ Training</span>
+                </div>
+                <div class="plot-actions">
+                  <button id="play">Trace saved histograms</button
+                  ><button id="step">Next histogram</button
+                  ><label
+                    ><input type="checkbox" id="positive" />Hide zero-mass
+                    points</label
+                  >
+                </div>
+                <p id="motion" class="small" role="status">
+                  A saved enumeration, not sampled observations.
+                </p>
+              </div>
+              <div class="answer">
+                <span class="folio">At the selected setting</span>
+                <p class="metric-label">Environments for 95% coverage</p>
+                <strong id="budget" class="big"></strong>
+                <p id="budget-caption"></p>
+                <div class="answer-row">
+                  <span>Coverage with 30 environments</span
+                  ><strong id="coverage"></strong>
+                </div>
+                <div class="answer-row">
+                  <span>Exact designated-type reference</span
+                  ><strong id="single"></strong>
+                </div>
+                <p id="support" class="notice"></p>
+                <button id="notes-open">Review notes</button
+                ><button id="export" class="primary">Export this review</button>
+                <p id="export-status" role="status" class="small"></p>
+              </div>
+            </div>
+            <div class="inspection">
+              <div>
+                <h3>Read a histogram</h3>
+                <label>Saved histogram<select id="histogram"></select></label>
+                <p id="hist-detail"></p>
+                <button id="previous">Previous histogram</button>
+              </div>
+              <figure>
+                <svg
+                  id="bars"
+                  viewBox="0 0 600 180"
+                  role="img"
+                  aria-label="Selected histogram compared with target bin proportions"
+                ></svg>
+                <figcaption>
+                  Histogram bars with target markers; bins A, B and C.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="curve-block">
+              <div>
+                <h3>A budget is a curve.</h3>
+                <p>
+                  The exact neighbourhood includes every successful histogram.
+                  The designated-type reference counts only the one type used in
+                  the proof; the sufficient lower certificate can be more
+                  conservative still.
+                </p>
+                <label for="budget-input"
+                  >Inspect a budget
+                  <output id="budget-output">30</output></label
+                ><input
+                  id="budget-input"
+                  type="range"
+                  min="1"
+                  max="200"
+                  value="30"
+                />
+                <p id="curve-readout" role="status"></p>
+              </div>
+              <figure>
+                <svg
+                  id="curve"
+                  viewBox="0 0 700 300"
+                  role="img"
+                  aria-label="Probability of at least one nearby histogram versus number of independent environments"
+                ></svg>
+                <figcaption>
+                  Log-spaced horizontal axis, 1 to 1,000 environments. Solid:
+                  full neighbourhood. Dashed: exact designated type. Dotted:
+                  sufficient lower certificate.
+                </figcaption>
+              </figure>
+            </div>
+            <details>
+              <summary>Exact selected record and probability table</summary>
+              <p>
+                Displayed percentages are rounded. Export retains exact rational
+                strings and full integer budget digits. The 95% budget uses
+                independently checked high-precision logarithms.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <caption>
+                    Selected-setting coverage
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Environments</th>
+                      <th>Full neighbourhood</th>
+                      <th>Exact designated type</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prob-table"></tbody>
+                </table>
+              </div>
+              <pre id="exact-record"></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="study">
+        <p class="eyebrow">The complete authored census</p>
+        <h2>A better budget estimate.<br />Not a better posterior.</h2>
+        <p class="study-lede">
+          At sample size 20, tolerance 0.2 and a budget of 30, the full
+          neighbourhood reaches 95% coverage in 7/42 settings; the exact
+          designated type does so in 1/42. Twelve settings have zero successful
+          probability.
+        </p>
+        <svg
+          class="census"
+          viewBox="0 0 840 150"
+          role="img"
+          aria-label="42 primary settings: seven reach 95 percent coverage with 30 environments, 23 are reachable but below 95 percent, and 12 have zero success probability"
+        >
+          <g id="census-points"></g>
+        </svg>
+        <p class="small">
+          7 reach the target · 23 below the target · 12 unreachable at this
+          tolerance. This is a fixed authored census, not a sample of real
+          deployment shifts.
+        </p>
+        <details>
+          <summary>What extends the paper?</summary>
+          <p>
+            <a
+              href="https://www.cs.columbia.edu/~blei/papers/SlavutskyBlei2025.pdf"
+              >Slavutsky and Blei, NeurIPS 2025</a
+            >, introduce a covariate-dependent prior and amortized inference
+            across synthetic environments. Proposition B.1 proves that enough
+            bootstrap environments can contain a nearby binned distribution
+            under its support assumption.
+          </p>
+          <p>
+            This application sums the entire finite multinomial neighbourhood,
+            compares it with the stronger exact-single-type reference and the
+            paper’s type lower bound, and turns those probabilities into a
+            planning tool. The probability identities and enumeration are
+            standard. Counting a larger event raises its probability by
+            construction; that is not evidence of a new inference algorithm.
+          </p>
+          <p>
+            The
+            <a
+              href="https://github.com/YuliSl/VIDS/tree/991fe1444fe6b4fb8f240ac1c9329efef6cd6ca2"
+              >author implementation</a
+            >
+            draws synthetic test rows with replacement. We analyse that binned
+            sampling marginal. We did not train VIDS or reproduce its reported
+            accuracy.
+          </p>
+        </details>
+        <details>
+          <summary>Protocol, independent checks and first failure</summary>
+          <p>
+            Six source distributions, seven targets, three sample sizes and
+            three tolerances produce 378 cells. The protocol and independent
+            checker were committed before scoring. Factorial enumeration was
+            checked against an independently written ordered-draw recurrence:
+            68,166 histogram records. A fresh execution matched all 127 complete
+            output files. The first attempt stopped at Python’s integer
+            serialization limit; its partial outputs and the serialization-only
+            correction are retained.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/environment-atlas/blob/main/PROTOCOL.md"
+              >Protocol</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/environment-atlas/blob/main/RESULTS.md"
+              >Results</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/environment-atlas/blob/main/REPRODUCTION.json"
+              >Fresh reproduction</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>Where this planning tool stops</summary>
+          <p>
+            All distributions have three authored bins and a fixed partition.
+            Real embeddings can be high-dimensional and dependent; the target
+            shift may be unknown. One nearby histogram may be unidentified and
+            need not give useful posterior inference. A support mismatch can be
+            fatal, but a loose tolerance can still admit a nearby supported
+            histogram. No medical, fairness, physical-safety or
+            model-calibration certification is provided.
+          </p>
+          <p>
+            Exact probabilities refer to the mathematical sampling model. Large
+            95% budget integers are high-precision checked numerical boundaries.
+            No runtime or general training-efficiency benefit was measured.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Harsh Kashyap · independent study
+      <a href="https://github.com/Harsh23Kashyap/environment-atlas"
+        >Code and saved evidence ↗</a
+      >
+    </footer>
+    <dialog id="notes">
+      <form method="dialog">
+        <h2>Review notes</h2>
+        <p>
+          Saved in this browser for the selected source, target, sample size and
+          tolerance.
+        </p>
+        <label for="note-text">Your note</label
+        ><textarea id="note-text" rows="6" maxlength="5000"></textarea>
+        <div class="dialog-actions">
+          <button id="cancel-note" value="cancel">Cancel</button
+          ><button id="save-note" value="save" class="primary">
+            Save note
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

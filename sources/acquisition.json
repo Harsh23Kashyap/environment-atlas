@@ -1,0 +1,9 @@
+{
+  "url": "https://www.cs.columbia.edu/~blei/papers/SlavutskyBlei2025.pdf",
+  "bytes": 4968416,
+  "sha256": "de4fcf9ab976ffcf687af889afc30d7a50c2c89ecdf0a5bfb42f570dcaa26d6c",
+  "date": "2026-12-13",
+  "paper": "Quantifying Uncertainty in the Presence of Distribution Shifts",
+  "publication": "NeurIPS2025",
+  "read_status": "not_started_localfullreading"
+}

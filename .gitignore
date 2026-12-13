@@ -1,0 +1,6 @@
+author-code/
+sources/*.pdf
+sources/*.png
+__pycache__/
+results/fresh/s*.json
+sources/paper.txt
