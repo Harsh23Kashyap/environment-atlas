@@ -373,6 +373,7 @@ function render() {
 async function loadCase() {
   stop();
   const token = ++serial;
+  data = null;
   $("#error").hidden = true;
   $("#result").hidden = true;
   $("#case-label").textContent = "Loading the selected saved case…";
@@ -435,14 +436,17 @@ $("#previous").onclick = () => {
   selected = Math.max(0, selected - 1);
   drawInspection();
 };
-$("#play").onclick = () => {
+$("#play").onclick = (event) => {
   if (timer !== null) {
     stop();
     return;
   }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (
+    event.detail === 0 ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
     step();
-    $("#motion").textContent = "Reduced motion: advanced one saved histogram.";
+    $("#motion").textContent = "Advanced one saved histogram.";
     return;
   }
   let remaining = Math.min(40, data.histograms.length);
@@ -462,6 +466,8 @@ new IntersectionObserver((entries) => {
 }).observe($("#triangle"));
 matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", stop);
 $("#notes-open").onclick = () => {
+  if (!data) return;
+  stop();
   $("#note-text").value = notes[key()] || "";
   $("#notes").showModal();
 };
@@ -475,6 +481,8 @@ $("#save-note").onclick = () => {
   }
 };
 $("#export").onclick = () => {
+  if (!data) return;
+  stop();
   const review = {
     project: "Environment Atlas",
     scope: study.scope,
@@ -546,8 +554,13 @@ async function init() {
       );
     await loadCase();
   } catch (e) {
-    $("#loading").textContent =
-      `Study index unavailable (${e.message}). Reload to retry. No result is shown.`;
+    $("#loading").replaceChildren();
+    const message = document.createElement("p");
+    message.textContent = `Study index unavailable (${e.message}). No result is shown.`;
+    const retry = document.createElement("button");
+    retry.textContent = "Retry study index";
+    retry.onclick = init;
+    $("#loading").append(message, retry);
   }
 }
 init();

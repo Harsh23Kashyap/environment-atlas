@@ -61,9 +61,7 @@ button {
   background: var(--panel);
   color: var(--ink);
   cursor: pointer;
-  transition:
-    background 0.15s,
-    transform 0.15s;
+  transition: transform 0.15s;
 }
 button:hover {
   border-color: var(--accent);
@@ -612,4 +610,32 @@ textarea {
   .section-head > button {
     margin-bottom: 20px;
   }
+}
+
+/* Preserve chart text at the authored diagram scale. */
+.chart-pan {
+  overflow: auto;
+}
+#triangle {
+  min-width: 640px;
+}
+#bars {
+  min-width: 600px;
+}
+#curve {
+  min-width: 700px;
+}
+.large-text #triangle {
+  min-width: 800px;
+}
+.large-text #bars {
+  min-width: 750px;
+}
+.large-text #curve {
+  min-width: 875px;
+}
+.desk > *,
+.inspection > *,
+.curve-block > * {
+  min-width: 0;
 }

@@ -9,8 +9,12 @@
       content="How far can a finite bootstrap budget reach? Inspect exact histogram coverage in a source-bound study of synthetic environments."
     />
     <title>Environment Atlas — a budget for distribution shift</title>
-    <link rel="stylesheet" href="style.css?v=3" />
-    <script defer src="app.js?v=3"></script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%2372394f%27/%3E%3Cpath d=%27M16 5 28 26H4Z%27 fill=%27none%27 stroke=%27%23f7f9fa%27 stroke-width=%272%27/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css?v=4" />
+    <script defer src="app.js?v=4"></script>
   </head>
   <body>
     <a class="skip" href="#planner">Skip to planner</a>
@@ -105,24 +109,32 @@
             <div class="desk">
               <div class="atlas">
                 <figure>
-                  <svg
-                    id="triangle"
-                    viewBox="0 0 640 530"
-                    role="img"
-                    aria-labelledby="tri-title tri-desc"
+                  <div
+                    class="chart-pan"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Histogram atlas, scroll horizontally when needed"
                   >
-                    <title id="tri-title">
-                      Three-bin bootstrap histogram atlas
-                    </title>
-                    <desc id="tri-desc">
-                      Each point is a possible histogram. Filled plum points
-                      meet the chosen L1 tolerance; outlined points do not.
-                      Source and target markers are labelled. Use the histogram
-                      selector for keyboard inspection.
-                    </desc>
-                  </svg>
+                    <svg
+                      id="triangle"
+                      viewBox="0 0 640 530"
+                      role="img"
+                      aria-labelledby="tri-title tri-desc"
+                    >
+                      <title id="tri-title">
+                        Three-bin bootstrap histogram atlas
+                      </title>
+                      <desc id="tri-desc">
+                        Each point is a possible histogram. Filled plum points
+                        meet the chosen L1 tolerance; outlined points do not.
+                        Source and target markers are labelled. Use the
+                        histogram selector for keyboard inspection.
+                      </desc>
+                    </svg>
+                  </div>
                   <figcaption id="tri-caption"></figcaption>
                 </figure>
+                <p class="small">On small screens, scroll diagrams sideways.</p>
                 <div class="legend">
                   <span><i class="dot"></i>Within tolerance</span
                   ><span><i class="dot outside"></i>Outside</span
@@ -167,12 +179,19 @@
                 <button id="previous">Previous histogram</button>
               </div>
               <figure>
-                <svg
-                  id="bars"
-                  viewBox="0 0 600 180"
-                  role="img"
-                  aria-label="Selected histogram compared with target bin proportions"
-                ></svg>
+                <div
+                  class="chart-pan"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Histogram bars, scroll horizontally when needed"
+                >
+                  <svg
+                    id="bars"
+                    viewBox="0 0 600 180"
+                    role="img"
+                    aria-label="Selected histogram compared with target bin proportions"
+                  ></svg>
+                </div>
                 <figcaption>
                   Histogram bars with target markers; bins A, B and C.
                 </figcaption>
@@ -200,12 +219,19 @@
                 <p id="curve-readout" role="status"></p>
               </div>
               <figure>
-                <svg
-                  id="curve"
-                  viewBox="0 0 700 300"
-                  role="img"
-                  aria-label="Probability of at least one nearby histogram versus number of independent environments"
-                ></svg>
+                <div
+                  class="chart-pan"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Budget curve, scroll horizontally when needed"
+                >
+                  <svg
+                    id="curve"
+                    viewBox="0 0 700 300"
+                    role="img"
+                    aria-label="Probability of at least one nearby histogram versus number of independent environments"
+                  ></svg>
+                </div>
                 <figcaption>
                   Log-spaced horizontal axis, 1 to 1,000 environments. Solid:
                   full neighbourhood. Dashed: exact designated type. Dotted:
@@ -220,7 +246,12 @@
                 strings and full integer budget digits. The 95% budget uses
                 independently checked high-precision logarithms.
               </p>
-              <div class="table-wrap">
+              <div
+                class="table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label="Selected probability table, scroll horizontally"
+              >
                 <table>
                   <caption>
                     Selected-setting coverage
@@ -235,7 +266,12 @@
                   <tbody id="prob-table"></tbody>
                 </table>
               </div>
-              <pre id="exact-record"></pre>
+              <pre
+                id="exact-record"
+                tabindex="0"
+                role="region"
+                aria-label="Exact saved record"
+              ></pre>
             </details>
           </div>
         </div>
